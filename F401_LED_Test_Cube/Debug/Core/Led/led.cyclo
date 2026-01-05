@@ -1,0 +1,4 @@
+../Core/Led/led.c:15:6:LED_Init	1
+../Core/Led/led.c:20:6:LED_On	1
+../Core/Led/led.c:29:6:LED_Off	1
+../Core/Led/led.c:38:6:LED_Toggle	1

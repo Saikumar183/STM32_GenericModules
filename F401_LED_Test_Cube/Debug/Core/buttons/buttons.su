@@ -1,0 +1,2 @@
+../Core/buttons/buttons.c:16:9:Button_IsPressed	24	static
+../Core/buttons/buttons.c:26:9:Button_WasPressed	24	static
