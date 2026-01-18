@@ -1,0 +1,5 @@
+../Core/Src/SerialCom/uart_rb.c:12:6:UartRB_Init	1
+../Core/Src/SerialCom/uart_rb.c:18:9:UartRB_IsEmpty	1
+../Core/Src/SerialCom/uart_rb.c:23:9:UartRB_IsFull	1
+../Core/Src/SerialCom/uart_rb.c:28:6:UartRB_Put	2
+../Core/Src/SerialCom/uart_rb.c:37:9:UartRB_Get	2

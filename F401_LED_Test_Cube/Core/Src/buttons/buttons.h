@@ -35,6 +35,7 @@ typedef struct
 /* APIs */
 BUTTONS_FILE_EXTERN uint8_t Button_IsPressed(const ButtonConfig_t *btn);
 BUTTONS_FILE_EXTERN uint8_t Button_WasPressed(const ButtonConfig_t *btn);
+BUTTONS_FILE_EXTERN void Button_Init(void);
 
 
 

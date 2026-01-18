@@ -22,11 +22,12 @@ C_DEPS :=
 
 # Every subdirectory with source files must be described here
 SUBDIRS := \
-Core/App \
-Core/Led \
+Core/Src/App \
+Core/Src/Led \
+Core/Src/SerialCom \
+Core/Src/SystemStatus \
+Core/Src/buttons \
 Core/Src \
 Core/Startup \
-Core/SystemStatus \
-Core/buttons \
 Drivers/STM32F4xx_HAL_Driver/Src \
 

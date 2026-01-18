@@ -10,12 +10,13 @@ RM := rm -rf
 # All of the sources participating in the build are defined here
 -include sources.mk
 -include Drivers/STM32F4xx_HAL_Driver/Src/subdir.mk
--include Core/buttons/subdir.mk
--include Core/SystemStatus/subdir.mk
 -include Core/Startup/subdir.mk
+-include Core/Src/buttons/subdir.mk
+-include Core/Src/SystemStatus/subdir.mk
+-include Core/Src/SerialCom/subdir.mk
+-include Core/Src/Led/subdir.mk
+-include Core/Src/App/subdir.mk
 -include Core/Src/subdir.mk
--include Core/Led/subdir.mk
--include Core/App/subdir.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -64,8 +65,8 @@ all: main-build
 main-build: F401_LED_Test_Cube.elf secondary-outputs
 
 # Tool invocations
-F401_LED_Test_Cube.elf F401_LED_Test_Cube.map: $(OBJS) $(USER_OBJS) D:\ST_Projects\F401_LED_Test_Cube\STM32F401RBTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "F401_LED_Test_Cube.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\ST_Projects\F401_LED_Test_Cube\STM32F401RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="F401_LED_Test_Cube.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+F401_LED_Test_Cube.elf F401_LED_Test_Cube.map: $(OBJS) $(USER_OBJS) D:\ST_Projects\GenericModules\F401_LED_Test_Cube\STM32F401RBTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "F401_LED_Test_Cube.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\ST_Projects\GenericModules\F401_LED_Test_Cube\STM32F401RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="F401_LED_Test_Cube.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

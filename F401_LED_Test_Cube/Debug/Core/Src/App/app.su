@@ -1,0 +1,2 @@
+../Core/Src/App/app.c:20:6:APP_Init	8	static
+../Core/Src/App/app.c:40:6:APP_Run	16	static

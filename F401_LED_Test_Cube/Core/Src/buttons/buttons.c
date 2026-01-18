@@ -13,6 +13,12 @@
 static uint32_t lastTick = 0;
 static uint8_t  lastState = 0;
 
+/* Optional future use */
+void Button_Init(void)
+{
+    /* GPIO already initialized by CubeMX */
+    /* Keep for future extensions (EXTI, timers, etc.) */
+}
 uint8_t Button_IsPressed(const ButtonConfig_t *btn)
 {
     GPIO_PinState state = HAL_GPIO_ReadPin(btn->port, btn->pin);
