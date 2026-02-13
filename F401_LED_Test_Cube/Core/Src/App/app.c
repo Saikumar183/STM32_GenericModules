@@ -11,6 +11,7 @@
 #include "../Led/led.h"
 #include "../buttons/buttons.h"
 #include "../SerialCom/SerialCom.h"
+#include "main.h"
 
 /* Hardware mapping (ONLY place with GPIO knowledge) */
 static const LedConfig_t greenLed = { GPIOA, GPIO_PIN_8, LED_ACTIVE_LOW };
@@ -41,6 +42,10 @@ void APP_Run(void)
 {
     uint8_t uartRxByte;
 
+    if(Application.Flags.GenerateApplicationDelay)
+    {
+    	Application.Flags.GenerateApplicationDelay = RESET;
+    }
     switch (state)
     {
         case SYSTEM_OK:
@@ -67,6 +72,7 @@ void APP_Run(void)
                 LED_Toggle(&redLed);
                 LED_Off(&greenLed);
                 lastTick = HAL_GetTick();
+                buzzerBeep(50);
             }
 
             /* Button clears fault */
@@ -118,3 +124,10 @@ void APP_Run(void)
             break;
     }
 }
+void buzzerBeep(int16_t msDelay)
+{
+	HAL_GPIO_WritePin(BuzzerPin_GPIO_Port, BuzzerPin_Pin,GPIO_PIN_SET);
+	HAL_Delay(msDelay);
+	HAL_GPIO_WritePin(BuzzerPin_GPIO_Port, BuzzerPin_Pin,GPIO_PIN_RESET);
+}
+

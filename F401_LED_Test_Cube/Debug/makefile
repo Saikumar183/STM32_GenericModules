@@ -12,6 +12,7 @@ RM := rm -rf
 -include Drivers/STM32F4xx_HAL_Driver/Src/subdir.mk
 -include Core/Startup/subdir.mk
 -include Core/Src/buttons/subdir.mk
+-include Core/Src/WatchDog/subdir.mk
 -include Core/Src/SystemStatus/subdir.mk
 -include Core/Src/SerialCom/subdir.mk
 -include Core/Src/Led/subdir.mk

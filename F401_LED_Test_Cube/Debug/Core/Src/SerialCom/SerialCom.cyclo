@@ -1,5 +1,5 @@
 ../Core/Src/SerialCom/SerialCom.c:42:6:UART_Init	1
 ../Core/Src/SerialCom/SerialCom.c:48:6:UART_StartReceiveIT	1
-../Core/Src/SerialCom/SerialCom.c:53:19:UART_Send	1
-../Core/Src/SerialCom/SerialCom.c:58:19:UART_SendString	1
-../Core/Src/SerialCom/SerialCom.c:68:9:UART_ReadByte	1
+../Core/Src/SerialCom/SerialCom.c:56:19:UART_Send	1
+../Core/Src/SerialCom/SerialCom.c:61:19:UART_SendString	1
+../Core/Src/SerialCom/SerialCom.c:71:9:UART_ReadByte	1

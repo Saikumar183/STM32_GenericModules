@@ -47,7 +47,10 @@ void UART_Init(UartDrv_t *uart, UART_HandleTypeDef *huart)
 
 void UART_StartReceiveIT(UartDrv_t *uart)
 {
-    HAL_UART_Receive_IT(uart->huart, &uart->rxByte, 1);
+    if(HAL_UART_Receive_IT(uart->huart, &uart->rxByte, 1) == HAL_OK)
+    {
+//        HAL_GPIO_TogglePin(BuzzerPin_GPIO_Port, BuzzerPin_Pin);
+    }
 }
 
 HAL_StatusTypeDef UART_Send(UartDrv_t *uart, uint8_t *data, uint16_t len)

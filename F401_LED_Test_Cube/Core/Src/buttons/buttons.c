@@ -13,6 +13,7 @@
 static uint32_t lastTick = 0;
 static uint8_t  lastState = 0;
 
+#include "main.h"
 /* Optional future use */
 void Button_Init(void)
 {
@@ -36,10 +37,14 @@ uint8_t Button_WasPressed(const ButtonConfig_t *btn)
 
     if (current != lastState && (now - lastTick) > DEBOUNCE_MS)
     {
+    	HAL_GPIO_WritePin(BuzzerPin_GPIO_Port, BuzzerPin_Pin,GPIO_PIN_SET);
         lastTick = now;
         lastState = current;
         if (current)
+    	{
+        	HAL_GPIO_WritePin(BuzzerPin_GPIO_Port, BuzzerPin_Pin,GPIO_PIN_RESET);
             return 1;
+    	}
     }
     return 0;
 }

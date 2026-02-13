@@ -26,6 +26,7 @@ Core/Src/App \
 Core/Src/Led \
 Core/Src/SerialCom \
 Core/Src/SystemStatus \
+Core/Src/WatchDog \
 Core/Src/buttons \
 Core/Src \
 Core/Startup \
