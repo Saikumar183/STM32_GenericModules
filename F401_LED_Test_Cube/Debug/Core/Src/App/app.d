@@ -30,7 +30,8 @@ Core/Src/App/app.o: ../Core/Src/App/app.c ../Core/Src/App/app.h \
  ../Core/Inc/../Src/WatchDog/watchDog.h ../Core/Inc/../Src/App/app.h \
  ../Core/Src/App/../Led/led.h ../Core/Src/App/../buttons/buttons.h \
  ../Core/Src/App/../SerialCom/SerialCom.h \
- ../Core/Src/App/../SerialCom/uart_rb.h ../Core/Inc/main.h
+ ../Core/Src/App/../SerialCom/uart_rb.h ../Core/Src/App/../Lcd/lcd.h \
+ ../Core/Inc/main.h
 ../Core/Src/App/app.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -67,4 +68,5 @@ Core/Src/App/app.o: ../Core/Src/App/app.c ../Core/Src/App/app.h \
 ../Core/Src/App/../buttons/buttons.h:
 ../Core/Src/App/../SerialCom/SerialCom.h:
 ../Core/Src/App/../SerialCom/uart_rb.h:
+../Core/Src/App/../Lcd/lcd.h:
 ../Core/Inc/main.h:

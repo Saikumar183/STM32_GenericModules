@@ -11,7 +11,9 @@
 #include "../Led/led.h"
 #include "../buttons/buttons.h"
 #include "../SerialCom/SerialCom.h"
+#include "../Lcd/lcd.h"
 #include "main.h"
+#include "string.h"
 
 /* Hardware mapping (ONLY place with GPIO knowledge) */
 static const LedConfig_t greenLed = { GPIOA, GPIO_PIN_8, LED_ACTIVE_LOW };
@@ -25,6 +27,8 @@ void APP_Init(void)
     prevState = SYSTEM_OK;
     lastTick = 0;
 
+    LCD_Init();
+
     /* Initialize hardware modules */
     LED_Init();
     LED_Off(&greenLed);
@@ -36,14 +40,22 @@ void APP_Init(void)
     UART_Init(&debugUart, &huart1);
     UART_StartReceiveIT(&debugUart);
     UART_SendString(&debugUart, "System Boot OK\r\n");
+
+    HAL_UART_Receive_IT(&huart6, &rxData, 1);
+
 }
 
 void APP_Run(void)
 {
     uint8_t uartRxByte;
 
-    if(Application.Flags.GenerateApplicationDelay)
+    if(Application.Flags.GenerateApplicationDelay ||(Button_IsPressed(&clearBtn)))
     {
+    	char msg[] = "Hello from STM32\r\n";
+
+    	HAL_UART_Transmit(&huart6, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
+    	HAL_Delay(1000);
+
     	Application.Flags.GenerateApplicationDelay = RESET;
     }
     switch (state)

@@ -90,6 +90,7 @@ int main(void)
   MX_GPIO_Init();
   MX_USART1_UART_Init();
   MX_IWDG_Init();
+  MX_USART6_UART_Init();
   /* USER CODE BEGIN 2 */
   APP_Init();
   /* USER CODE END 2 */
@@ -99,9 +100,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
 	  APP_Run();
 	  Watchdog_Refresh();
+
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

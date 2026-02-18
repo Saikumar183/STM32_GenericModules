@@ -39,6 +39,7 @@ APP_FILE_EXTERN SystemState_t prevState ;
 APP_FILE_EXTERN uint32_t lastTick ;
 
 APP_FILE_EXTERN uint8_t uartRxByte;
+APP_FILE_EXTERN uint8_t rxData;
 
 
 APP_FILE_EXTERN void APP_Init(void);

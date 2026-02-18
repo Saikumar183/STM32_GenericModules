@@ -16,6 +16,7 @@ RM := rm -rf
 -include Core/Src/SystemStatus/subdir.mk
 -include Core/Src/SerialCom/subdir.mk
 -include Core/Src/Led/subdir.mk
+-include Core/Src/Lcd/subdir.mk
 -include Core/Src/App/subdir.mk
 -include Core/Src/subdir.mk
 -include objects.mk
