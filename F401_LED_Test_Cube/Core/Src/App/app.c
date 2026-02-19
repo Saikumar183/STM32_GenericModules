@@ -49,6 +49,17 @@ void APP_Run(void)
 {
     uint8_t uartRxByte;
 
+    LCD_Task();
+
+    if (LCD_IsReady())
+    {
+    	LCD_SetCursor(0,0);
+    	LCD_Print("Hello World");
+
+    	LCD_SetCursor(1,0);
+    	LCD_Print("STM32 BareMetal");
+    }
+
     if(Application.Flags.GenerateApplicationDelay ||(Button_IsPressed(&clearBtn)))
     {
     	char msg[] = "Hello from STM32\r\n";
